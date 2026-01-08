@@ -1,2 +1,152 @@
 # Git-GYM
 对Git不太熟练，希望借此能系统化学习及练习Git。
+
+## 阶段 1：Git 核心认知与环境搭建（1-2 天）
+    学习目标
+理解 Git 的核心价值（分布式版本控制），区分 Git 与 SVN 的差异
+完成本地 Git 环境配置，能独立排查环境问题
+核心知识点
+版本控制的分类：本地版本控制、集中式（SVN）、分布式（Git）
+Git 的核心设计：快照（Snapshot）而非差异、三大区域（工作区 / 暂存区 / 版本库）
+Git 安装：Windows/macOS/Linux 的安装方式（官网 / 包管理器）
+基础配置：git config（用户名、邮箱、默认编辑器、换行符）
+配置文件层级：本地（仓库）、全局、系统
+    实操任务
+安装 Git 并验证：git --version
+配置全局用户名和邮箱：git config --global user.name "你的名字"、git config --global user.email "你的邮箱"
+查看配置信息：git config --list，修改错误配置并验证
+配置默认编辑器（如 VS Code）：git config --global core.editor "code --wait"
+## 阶段 2：Git 本地仓库核心操作（2-3 天）
+学习目标
+能独立初始化本地仓库，完成「工作区→暂存区→版本库」的基础流转
+理解提交的本质，能规范编写提交信息
+核心知识点
+仓库初始化：git init（空目录初始化、已有项目初始化）
+状态查看：git status（区分已跟踪 / 未跟踪、修改 / 未修改）
+文件暂存：git add（单个文件、多个文件、所有文件、指定目录）
+版本提交：git commit（基础提交、带备注提交-m、修改最后一次提交--amend）
+.gitignore：忽略规则编写（文件 / 目录、通配符、例外规则）
+Git 目录结构：.git文件夹的核心文件（HEAD、objects、refs 等）
+实操任务
+新建文件夹，用git init初始化仓库，创建测试文件（如 test.txt）
+执行git add test.txt→git commit -m "feat: 新增test.txt测试文件"，观察git status的状态变化
+修改 test.txt 内容，分别执行git add和git commit，对比每次操作后的状态
+编写.gitignore文件，忽略日志文件（*.log）、临时目录（temp/）、IDE 配置文件（.idea/），验证忽略效果
+练习git commit --amend修改最后一次提交信息，理解「修改提交」的适用场景
+## 阶段 3：Git 版本管理进阶（3-4 天）
+学习目标
+能追溯版本历史，灵活撤销 / 回滚本地操作
+理解 Git 的哈希值、分支指针的核心逻辑
+核心知识点
+历史查看：git log（基础日志、精简日志--oneline、图形化--graph、指定作者 / 时间范围）
+版本回退：git reset（软重置--soft、混合重置--mixed、硬重置--hard）
+撤销修改：git checkout -- 文件（撤销工作区修改）、git restore（Git 2.23 + 替代 checkout 的新命令）
+暂存区撤销：git reset HEAD 文件、git restore --staged 文件
+版本对比：git diff（工作区 vs 暂存区、暂存区 vs 版本库、两个版本之间）
+提交对象：哈希值的生成规则、commit/tree/blob 对象的关系
+实操任务
+多次提交不同内容，用git log --oneline --graph --all查看提交历史
+练习git reset的三种模式：
+git reset --soft 上一个提交哈希（保留工作区和暂存区）
+git reset --mixed 上一个提交哈希（保留工作区，清空暂存区）
+git reset --hard 上一个提交哈希（清空工作区和暂存区，谨慎使用）
+修改文件后，分别用git checkout -- 文件和git restore 文件撤销工作区修改
+用git diff HEAD -- 文件对比工作区与最新版本的差异，理解 diff 的输出格式
+## 阶段 4：Git 分支高级操作（4-5 天）
+学习目标
+掌握分支的核心逻辑，能独立创建、切换、合并、删除分支
+解决分支合并中的冲突，理解变基（rebase）的适用场景
+核心知识点
+分支基础：git branch（查看、创建）、git checkout/git switch（切换分支）
+分支合并：git merge（快进合并、三方合并）、合并冲突的产生与解决
+变基操作：git rebase（变基 vs 合并的差异、变基的黄金法则）
+分支管理：git branch -d/-D（删除分支）、git stash（暂存工作区）
+标签管理：git tag（轻量标签、附注标签、推送标签）
+实操任务
+基于 master 创建 feature 分支，在 feature 上提交修改，切换回 master 合并 feature：
+练习快进合并（无冲突）
+手动制造合并冲突（修改同一文件的同一行），解决冲突后完成合并
+练习git stash：在未提交的分支上暂存修改，切换分支后恢复（git stash pop）
+对比git merge和git rebase：在 feature 分支上基于 master 变基，理解提交历史的变化
+为重要提交打标签（git tag v1.0），推送标签到远程（git push origin v1.0）
+## 阶段 5：远程仓库操作（3-4 天）
+学习目标
+掌握远程仓库的核心操作，能独立推送、拉取、同步代码
+理解远程分支与本地分支的映射关系，解决同步冲突
+核心知识点
+远程仓库基础：git remote（添加、查看、重命名、删除远程仓库）
+代码推送：git push（首次推送-u、推送指定分支、强制推送-f）
+代码拉取：git pull（=git fetch + git merge）、git fetch（仅拉取不合并）
+克隆仓库：git clone（克隆指定分支、指定深度）
+远程分支：git branch -r（查看远程分支）、git checkout -b 本地分支 远程分支（跟踪远程分支）
+同步远程：git fetch origin、git pull --rebase（同步并变基）
+实操任务
+在 GitHub/Gitee 创建远程仓库，用git remote add origin 仓库地址关联本地仓库
+首次推送：git push -u origin master，验证远程仓库的代码同步
+在本地修改代码后推送，模拟多人协作：
+另一终端 / 同事修改远程仓库的同一文件，本地执行git pull，解决同步冲突
+练习git fetch：拉取远程最新代码到本地远程分支，用git diff对比后再合并
+## 阶段 6：Git 协作规范与工作流（3-4 天）
+学习目标
+掌握企业级 Git 工作流（Git Flow、GitHub Flow），能按规范协作开发
+理解 Pull Request/Merge Request 的使用流程
+核心知识点
+Git Flow：master、develop、feature、release、hotfix 分支的分工
+GitHub Flow：简化版工作流（master 为主分支，feature 分支开发，PR 合并）
+提交规范：Conventional Commits（feat/fix/docs/style 等类型）
+PR/MR 流程：创建 PR、代码评审、CI/CD 集成、合并 PR
+协作禁忌：禁止直接推送到 master、变基已推送的分支
+实操任务
+按 Git Flow 规范模拟项目开发：
+创建 develop 分支，基于 develop 创建 feature/login 分支
+完成开发后合并到 develop，基于 develop 创建 release/1.0 分支
+测试修复 bug 后合并到 master 和 develop，打标签 v1.0
+编写符合 Conventional Commits 的提交信息（如feat(login): 新增手机号登录功能）
+在 GitHub 上创建 PR，邀请同事评审，修改评审意见后合并 PR
+## 阶段 7：Git 高级技巧与问题排查（3-4 天）
+学习目标
+掌握 Git 的高级技巧，能独立排查常见问题（如误删分支、提交回滚）
+提升 Git 操作效率，理解底层命令的逻辑
+核心知识点
+高级日志：git reflog（恢复误删的提交 / 分支）、git log -S"关键词"（搜索提交内容）
+交互式变基：git rebase -i（合并提交、修改提交顺序、删除提交）
+部分提交：git add -p（交互式暂存）、git commit -p（交互式提交）
+问题排查：
+恢复误删的分支：git checkout -b 分支名 哈希值
+回滚已推送的提交：git revert（创建反向提交）
+清理未跟踪文件：git clean -fd
+Git 底层命令：git cat-file（查看对象内容）、git ls-tree（查看树对象）
+实操任务
+练习git reflog：删除一个有提交的分支，用 reflog 找到最后一次提交的哈希，恢复分支
+用git rebase -i合并多个提交为一个（squash），修改提交信息
+练习git revert：回滚已推送到远程的错误提交，理解 revert 与 reset 的差异
+用git clean -fd清理本地未跟踪的临时文件，验证清理效果
+## 阶段 8：Git 工具链与集成（2-3 天）
+学习目标
+掌握 Git 可视化工具和 IDE 集成，提升日常开发效率
+理解 Git 与 CI/CD 的基础集成逻辑
+核心知识点
+可视化工具：Git GUI、SourceTree、VS Code Git 插件
+IDE 集成：IntelliJ IDEA/Eclipse 的 Git 插件使用（提交、合并、解决冲突）
+Git 与 CI/CD：GitHub Actions/GitLab CI 触发条件（分支推送、PR 创建）
+Git 钩子：pre-commit、commit-msg、pre-push（自定义钩子脚本）
+实操任务
+用 VS Code 的 Git 插件完成分支切换、提交、解决冲突等操作
+编写 pre-commit 钩子：禁止提交包含 debugger 的代码
+在 GitHub 上配置简单的 GitHub Actions：推送代码后自动执行 lint 检查
+阶段 9：Git 面试 / 实战高频问题（1-2 天）
+学习目标
+梳理 Git 核心考点，解决实战中高频问题
+核心知识点
+高频面试题：
+Git reset 三种模式的差异
+merge vs rebase 的区别与适用场景
+如何恢复误删的提交 / 分支
+合并冲突的解决思路
+实战踩坑：
+强制推送导致的代码丢失
+变基已推送分支的风险
+大型仓库的 Git 优化（浅克隆、gc）
+实操任务
+整理自己的 Git 操作笔记，总结高频问题的解决方案
+模拟大型仓库操作：用git clone --depth 1浅克隆仓库，减少克隆时间
