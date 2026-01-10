@@ -96,47 +96,48 @@
 
 2、练习 **_git reset_** 的三种模式：
 
-> **_git reset --soft_** 上一个提交哈希（保留工作区和暂存区，只改变当前的哈希，比如当你提交了某次 git commit，但是不太满意这个提交，就回滚到上次，然后重新提交 git commit）
-> **_git reset --mixed_** 上一个提交哈希（保留工作区，清空暂存区）
-> **_git reset --hard_** 上一个提交哈希（清空工作区和暂存区，谨慎使用）
+> **工作流** : git add -> git commit
+> **_git reset --soft_** <哈希> 上一个提交哈希（撤销 git commit）
+> **_git reset --mixed_** <哈希> 上一个提交哈希（撤销 git commit + git add）
+> **_git reset --hard_** 上一个提交哈希（清空 git,**<span style="color:red;font-height:900;">谨慎使用!</span>**）
 
-修改文件后，分别用 **git checkout** -- 文件和 **git restore** 文件撤销工作区修改
+3、修改文件后，分别用 **git checkout** -- 文件和 **git restore** 文件撤销工作区修改
 
-用 git diff HEAD -- 文件对比工作区与最新版本的差异，理解 diff 的输出格式
+4、用 **git diff HEAD** -- 文件对比工作区与最新版本的差异，理解 diff 的输出格式
 
-## 阶段 4：Git 分支高级操作（4-5 天）
+## 阶段 4：Git 分支高级操作
 
-学习目标
+<kbd>学习目标</kbd>
 
-掌握分支的核心逻辑，能独立创建、切换、合并、删除分支
+1、掌握分支的核心逻辑，能独立创建、切换、合并、删除分支
 
-解决分支合并中的冲突，理解变基（rebase）的适用场景
+2、解决分支合并中的冲突，理解变基（rebase）的适用场景
 
-核心知识点
+<kbd>核心知识点</kbd>
 
-分支基础：git branch（查看、创建）、git checkout/git switch（切换分支）
+1、分支基础：**git branch**（查看、创建）、**git checkout**/**git switch**（切换分支）
 
-分支合并：git merge（快进合并、三方合并）、合并冲突的产生与解决
+2、分支合并：**git merge**（快进合并、三方合并）、合并冲突的产生与解决
 
-变基操作：git rebase（变基 vs 合并的差异、变基的黄金法则）
+3、变基操作：**git rebase**（变基 vs 合并的差异、变基的黄金法则）
 
-分支管理：git branch -d/-D（删除分支）、git stash（暂存工作区）
+4、分支管理：**git branch -d/-D（删除分支）、git stash（暂存工作区）**
 
-标签管理：git tag（轻量标签、附注标签、推送标签）
+5、标签管理：**git tag**（轻量标签、附注标签、推送标签）
 
-实操任务
+<kbd>实操任务</kbd>
 
-基于 master 创建 feature 分支，在 feature 上提交修改，切换回 master 合并 feature：
+1、基于 master 创建 feature 分支，在 feature 上提交修改，切换回 master 合并 feature：
 
-练习快进合并（无冲突）
+2、练习快进合并（无冲突）
 
-手动制造合并冲突（修改同一文件的同一行），解决冲突后完成合并
+3、手动制造合并冲突（修改同一文件的同一行），解决冲突后完成合并
 
-练习 git stash：在未提交的分支上暂存修改，切换分支后恢复（git stash pop）
+4、练习 git stash：在未提交的分支上暂存修改，切换分支后恢复（git stash pop）
 
-对比 git merge 和 git rebase：在 feature 分支上基于 master 变基，理解提交历史的变化
+5、对比 git merge 和 git rebase：在 feature 分支上基于 master 变基，理解提交历史的变化
 
-为重要提交打标签（git tag v1.0），推送标签到远程（git push origin v1.0）
+6、为重要提交打标签（git tag v1.0），推送标签到远程（git push origin v1.0）
 
 ## 阶段 5：远程仓库操作（3-4 天）
 
