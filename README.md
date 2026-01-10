@@ -1,86 +1,88 @@
-# Git-GYM
+# Git
 
-完成一个个任务指标，练习 git 的使用
+系统化学习 git 的使用
 
-## 阶段 1：Git 核心认知与环境搭建（1-2 天）
+## 阶段 1：Git 核心认知与环境搭建
 
-学习目标
+<kbd>学习目标</kbd>
 
-理解 Git 的核心价值（分布式版本控制），区分 Git 与 SVN 的差异
+1、理解 Git 的核心价值（分布式版本控制），区分 Git 与 SVN 的差异
 
-完成本地 Git 环境配置，能独立排查环境问题
+2、完成本地 Git 环境配置，能独立排查环境问题
 
-核心知识点
+<kbd>核心知识点</kbd>
 
-版本控制的分类：本地版本控制、集中式（SVN）、分布式（Git）
+1、版本控制的分类：本地版本控制、集中式（SVN）、分布式（Git）
 
-Git 的核心设计：快照（Snapshot）而非差异、三大区域（工作区 / 暂存区 / 版本库）
+2、Git 的核心设计：快照（Snapshot）而非差异、三大区域（工作区 / 暂存区 / 版本库）
 
-Git 安装：Windows/macOS/Linux 的安装方式（官网 / 包管理器）
+3、Git 安装：Windows/macOS/Linux 的安装方式（官网 / 包管理器）
 
-基础配置：git config（用户名、邮箱、默认编辑器、换行符）
+4、基础配置：git config（用户名、邮箱、默认编辑器、换行符）
 
-配置文件层级：本地（仓库）、全局、系统
+5、配置文件层级：本地（仓库）、全局、系统
 
-    实操任务
+<kbd>实操任务</kbd>
 
-安装 Git 并验证：git --version
+1、安装 Git 并验证：**_git --version_**
 
-配置全局用户名和邮箱：git config --global user.name "你的名字"、git config --global user.email "你的邮箱"
+2、配置全局用户名和邮箱：
+**_git config --global user.name "你的名字"_**
+**_git config --global user.email "你的邮箱"_**
 
-查看配置信息：git config --list，修改错误配置并验证
+3、查看配置信息：**_git config --list_**，修改错误配置并验证
 
-配置默认编辑器（如 VS Code）：git config --global core.editor "code --wait"
+4、配置默认编辑器（如 VS Code）：**_git config --global core.editor "code --wait"_**
 
-## 阶段 2：Git 本地仓库核心操作（2-3 天）
+## 阶段 2：Git 本地仓库核心操作
 
-学习目标
+<kbd>学习目标</kbd>
 
-能独立初始化本地仓库，完成「工作区 → 暂存区 → 版本库」的基础流转
+1、能独立初始化本地仓库，完成「工作区 → 暂存区 → 版本库」的基础流转
 
-理解提交的本质，能规范编写提交信息
+2、理解提交的本质，能规范编写提交信息
 
-核心知识点
+<kbd>核心知识点</kbd>
 
-仓库初始化：git init（空目录初始化、已有项目初始化）
+1、仓库初始化：**_git init_**（空目录初始化、已有项目初始化）
 
-状态查看：git status（区分已跟踪 / 未跟踪、修改 / 未修改）
+2、状态查看：**_git status_**（区分已跟踪 / 未跟踪、修改 / 未修改）
 
-文件暂存：git add（单个文件、多个文件、所有文件、指定目录）
+3、文件暂存：**_git add_**（单个文件、多个文件、所有文件、指定目录）
 
-版本提交：git commit（基础提交、带备注提交-m、修改最后一次提交--amend）
+4、版本提交：**_git commit_**（基础提交、带备注提交-m、修改最后一次提交--amend）
 
-.gitignore：忽略规则编写（文件 / 目录、通配符、例外规则）
+5、.gitignore：忽略规则编写（文件 / 目录、通配符、例外规则）
 
-Git 目录结构：.git 文件夹的核心文件（HEAD、objects、refs 等）
+6、Git 目录结构：**_.git_** 文件夹的核心文件（HEAD、objects、refs 等）
 
-实操任务
+<kbd>实操任务</kbd>
 
-新建文件夹，用 git init 初始化仓库，创建测试文件（如 test.txt）
+1、新建文件夹，用 **_git init_** 初始化仓库，创建测试文件（如 test.txt）
 
-执行 git add test.txt→git commit -m "feat: 新增 test.txt 测试文件"，观察 git status 的状态变化
+2、执行 **_git add test.txt_** -> **_git commit -m "feat: 新增 test.txt 测试文件"_**，观察 **git status** 的状态变化
 
-修改 test.txt 内容，分别执行 git add 和 git commit，对比每次操作后的状态
+3、修改 _test.txt_ 内容，分别执行 **_git add_** 和 **_git commit_**，对比每次操作后的状态
 
-编写.gitignore 文件，忽略日志文件（\*.log）、临时目录（temp/）、IDE 配置文件（.idea/），验证忽略效果
+4、编写.gitignore 文件，忽略日志文件（\*.log）、临时目录（temp/）、IDE 配置文件（.idea/），验证忽略效果
 
-练习 git commit --amend 修改最后一次提交信息，理解「修改提交」的适用场景
+5、练习 **_git commit --amend_** 修改最后一次提交信息，理解「修改提交」的适用场景
 
-## 阶段 3：Git 版本管理进阶（3-4 天）
+## 阶段 3：Git 版本管理进阶
 
-学习目标
+<kbd>学习目标</kbd>
 
-能追溯版本历史，灵活撤销 / 回滚本地操作
+1、能追溯版本历史，灵活撤销 / 回滚本地操作
 
-理解 Git 的哈希值、分支指针的核心逻辑
+2、理解 Git 的哈希值、分支指针的核心逻辑
 
-核心知识点
+<kbd>核心知识点</kbd>
 
-历史查看：git log（基础日志、精简日志--oneline、图形化--graph、指定作者 / 时间范围）
+历史查看：**_git log_**（基础日志、精简日志--oneline、图形化--graph、指定作者 / 时间范围）
 
-版本回退：git reset（软重置--soft、混合重置--mixed、硬重置--hard）
+版本回退：**_git reset_**（软重置--soft、混合重置--mixed、硬重置--hard）
 
-撤销修改：git checkout -- 文件（撤销工作区修改）、git restore（Git 2.23 + 替代 checkout 的新命令）
+撤销修改：**_git checkout_** -- 文件（撤销工作区修改）、git restore（Git 2.23 + 替代 checkout 的新命令）
 
 暂存区撤销：git reset HEAD 文件、git restore --staged 文件
 
