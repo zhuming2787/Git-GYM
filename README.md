@@ -135,9 +135,27 @@
 > 判断是否切换成功，输出中带\*的就是当前分支
 > 3、编辑文件 -> git status 查看 -> git add .加入暂存区 -> git commit -m "docs:修改 readme.md"
 > 4、用 git checkout main，我们可以发现当前修改的文件变回了之前的时候，
-> 5、此时我们是 main 分支，所以我们可以用 git merge feature 将刚刚的分支和当前 main 分支合并
+> 5、此时我们是 main 分支，所以我们可以用 git merge feature 将刚刚的分支和当前 main 分支合并。**<span style="color:red;">注意的是</span>**：合并时，可能出现合并冲突，注意修改！并且 Git 会在文件中标记出来
+> 6、推送合并文件到远程 git push origin main
+> 7、删除 feature 分支！
+> git branch -d feature 删除本地分支 feature
+> git branch -D feature 强制删除本地分支
+> git push origin --delete feature 删除远程仓库里面的分支
 
 2、练习快进合并（无冲突）
+
+> git checkout -b feature/new
+> echo "- 快进合并测试内容" >> README.md
+> git add README.md
+> git commit -m "feat: 添加快进合并测试内容"
+> echo "- 第二个提交" >> README.md
+> git add README.md
+> git commit -m "feat: 新增第二个测试内容"
+> git log --oneline
+> git checkout main
+> git merge feature/new
+> git log --oneline
+> cat README.md
 
 3、手动制造合并冲突（修改同一文件的同一行），解决冲突后完成合并
 
