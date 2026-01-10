@@ -121,13 +121,19 @@
 
 3、变基操作：**git rebase**（变基 vs 合并的差异、变基的黄金法则）
 
-4、分支管理：**git branch -d/-D（删除分支）、git stash（暂存工作区）**
+4、分支管理：git branch -d/-D（删除分支）、git stash（暂存工作区）
 
 5、标签管理：**git tag**（轻量标签、附注标签、推送标签）
 
 <kbd>实操任务</kbd>
 
 1、基于 master 创建 feature 分支，在 feature 上提交修改，切换回 master 合并 feature：
+
+> 1、**git checkout -b feature**  
+> -b = 创建分支 + 切换分支，等价于 git branch + git checkout
+> 2、git branch
+> 判断是否切换成功，输出中带\*的就是当前分支
+> 3、编辑文件 -> git status 查看 -> git add .加入暂存区 -> git commit -m "docs:修改 readme.md"
 
 2、练习快进合并（无冲突）
 
