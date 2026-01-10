@@ -246,7 +246,6 @@
 > 2、执行 git fetch 拉取远程最新代码（核心）
 > 3、用 git diff 对比本地与远程的差异
 > 4、手动合并远程代码
-> 5、
 
 ## 阶段 6：Git 协作规范与工作流
 
@@ -271,6 +270,15 @@
 <kbd>实操任务</kbd>
 
 1、按 Git Flow 规范模拟项目开发：
+
+> 1、git checkout -b develop main
+> git push -u origin develop
+> 初始化 Git Flow 核心分支 develop 分支
+> 2、功能开发（feature 分支）
+> 3、合并 feature 分支到 develop 分支
+> 4、发布准备，创建 release 分支做分布准备
+> 5、热修复(hotfix)分支，修复生产环境 bug
+> 6、验证 Git Flow 流程
 
 2、创建 develop 分支，基于 develop 创建 feature/login 分支
 
