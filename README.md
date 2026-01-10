@@ -134,6 +134,8 @@
 > 2、git branch
 > 判断是否切换成功，输出中带\*的就是当前分支
 > 3、编辑文件 -> git status 查看 -> git add .加入暂存区 -> git commit -m "docs:修改 readme.md"
+> 4、用 git checkout main，我们可以发现当前修改的文件变回了之前的时候，
+> 5、此时我们是 main 分支，所以我们可以用 git merge feature 将刚刚的分支和当前 main 分支合并
 
 2、练习快进合并（无冲突）
 
