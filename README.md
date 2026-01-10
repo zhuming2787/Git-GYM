@@ -178,94 +178,108 @@
 > 5、切回 feature，用 git stash pop 恢复暂存的修改
 > 6、完成修改的提交
 > 5、对比 git merge 和 git rebase：在 feature 分支上基于 master 变基，理解提交历史的变化
+> 6、stash 可以用 git stash save "第一次/第二次"生成多个记录，用 git stash list 查看
 
 6、为重要提交打标签（git tag v1.0），推送标签到远程（git push origin v1.0）
 
-## 阶段 5：远程仓库操作（3-4 天）
+> 1、给重要提交打[轻量标签] git tag v0.1
+> 2、查看标签列表，git tag
+> 3、查看标签对应的提交详情 git show v0.1
+> 4、git tag -a v1.0-official -m "v1.0 正式发布：完成核心功能开发"
+> 5、git push origin v1.0 推送单个标签到远程
+> 6、git push origin --tags 推送所有本地标签到远程
 
-学习目标
+## 阶段 5：远程仓库操作
 
-掌握远程仓库的核心操作，能独立推送、拉取、同步代码
+<kbd>学习目标</kbd>
 
-理解远程分支与本地分支的映射关系，解决同步冲突
+1、掌握远程仓库的核心操作，能独立推送、拉取、同步代码
 
-核心知识点
+2、理解远程分支与本地分支的映射关系，解决同步冲突
 
-远程仓库基础：git remote（添加、查看、重命名、删除远程仓库）
+<kbd>核心知识点</kbd>
 
-代码推送：git push（首次推送-u、推送指定分支、强制推送-f）
+1、远程仓库基础：**git remote**（添加、查看、重命名、删除远程仓库）
 
-代码拉取：git pull（=git fetch + git merge）、git fetch（仅拉取不合并）
+2、代码推送：git push（首次推送-u、推送指定分支、强制推送-f）
 
-克隆仓库：git clone（克隆指定分支、指定深度）
+3、代码拉取：git pull（=git fetch + git merge）、git fetch（仅拉取不合并）
 
-远程分支：git branch -r（查看远程分支）、git checkout -b 本地分支 远程分支（跟踪远程分支）
+4、克隆仓库：git clone（克隆指定分支、指定深度）
 
-同步远程：git fetch origin、git pull --rebase（同步并变基）
+5、远程分支：git branch -r（查看远程分支）、git checkout -b 本地分支 远程分支（跟踪远程分支）
 
-实操任务
+6、同步远程：git fetch origin、git pull --rebase（同步并变基）
 
-在 GitHub/Gitee 创建远程仓库，用 git remote add origin 仓库地址关联本地仓库
+<kbd>实操任务</kbd>
 
-首次推送：git push -u origin master，验证远程仓库的代码同步
+1、在 GitHub/Gitee 创建远程仓库，用 git remote add origin 仓库地址关联本地仓库
 
-在本地修改代码后推送，模拟多人协作：
+> 1、在 gitee 或者 github 创建仓库
+> 2、git remote add origin https://github.com/..../...
+> 3、git remote -v 查看远程仓库是哪一个
+> 4、git push -u origin main 推送远程仓库
+> 5、后续只需 git push
 
-另一终端 / 同事修改远程仓库的同一文件，本地执行 git pull，解决同步冲突
+2、首次推送：git push -u origin main，验证远程仓库的代码同步
 
-练习 git fetch：拉取远程最新代码到本地远程分支，用 git diff 对比后再合并
+3、在本地修改代码后推送，模拟多人协作：
 
-## 阶段 6：Git 协作规范与工作流（3-4 天）
+4、另一终端 / 同事修改远程仓库的同一文件，本地执行 git pull，解决同步冲突
 
-学习目标
+5、练习 git fetch：拉取远程最新代码到本地远程分支，用 git diff 对比后再合并
 
-掌握企业级 Git 工作流（Git Flow、GitHub Flow），能按规范协作开发
+## 阶段 6：Git 协作规范与工作流
 
-理解 Pull Request/Merge Request 的使用流程
+<kbd>学习目标</kbd>
 
-核心知识点
+1、掌握企业级 Git 工作流（Git Flow、GitHub Flow），能按规范协作开发
 
-Git Flow：master、develop、feature、release、hotfix 分支的分工
+2、理解 Pull Request/Merge Request 的使用流程
 
-GitHub Flow：简化版工作流（master 为主分支，feature 分支开发，PR 合并）
+<kbd>核心知识点</kbd>
 
-提交规范：Conventional Commits（feat/fix/docs/style 等类型）
+1、Git Flow：master、develop、feature、release、hotfix 分支的分工
 
-PR/MR 流程：创建 PR、代码评审、CI/CD 集成、合并 PR
+2、GitHub Flow：简化版工作流（master 为主分支，feature 分支开发，PR 合并）
 
-协作禁忌：禁止直接推送到 master、变基已推送的分支
+3、提交规范：Conventional Commits（feat/fix/docs/style 等类型）
 
-实操任务
+4、PR/MR 流程：创建 PR、代码评审、CI/CD 集成、合并 PR
 
-按 Git Flow 规范模拟项目开发：
+5、协作禁忌：禁止直接推送到 master、变基已推送的分支
 
-创建 develop 分支，基于 develop 创建 feature/login 分支
+<kbd>实操任务</kbd>
 
-完成开发后合并到 develop，基于 develop 创建 release/1.0 分支
+1、按 Git Flow 规范模拟项目开发：
 
-测试修复 bug 后合并到 master 和 develop，打标签 v1.0
+2、创建 develop 分支，基于 develop 创建 feature/login 分支
 
-编写符合 Conventional Commits 的提交信息（如 feat(login): 新增手机号登录功能）
+3、完成开发后合并到 develop，基于 develop 创建 release/1.0 分支
 
-在 GitHub 上创建 PR，邀请同事评审，修改评审意见后合并 PR
+4、测试修复 bug 后合并到 master 和 develop，打标签 v1.0
 
-## 阶段 7：Git 高级技巧与问题排查（3-4 天）
+5、编写符合 Conventional Commits 的提交信息（如 feat(login): 新增手机号登录功能）
 
-学习目标
+6、在 GitHub 上创建 PR，邀请同事评审，修改评审意见后合并 PR
 
-掌握 Git 的高级技巧，能独立排查常见问题（如误删分支、提交回滚）
+## 阶段 7：Git 高级技巧与问题排查
 
-提升 Git 操作效率，理解底层命令的逻辑
+<kbd>学习目标</kbd>
 
-核心知识点
+1、掌握 Git 的高级技巧，能独立排查常见问题（如误删分支、提交回滚）
 
-高级日志：git reflog（恢复误删的提交 / 分支）、git log -S"关键词"（搜索提交内容）
+2、提升 Git 操作效率，理解底层命令的逻辑
 
-交互式变基：git rebase -i（合并提交、修改提交顺序、删除提交）
+<kbd>核心知识点</kbd>
 
-部分提交：git add -p（交互式暂存）、git commit -p（交互式提交）
+1、高级日志：git reflog（恢复误删的提交 / 分支）、git log -S"关键词"（搜索提交内容）
 
-问题排查：
+2、交互式变基：git rebase -i（合并提交、修改提交顺序、删除提交）
+
+3、部分提交：git add -p（交互式暂存）、git commit -p（交互式提交）
+
+4、问题排查：
 
 恢复误删的分支：git checkout -b 分支名 哈希值
 
@@ -273,72 +287,72 @@ PR/MR 流程：创建 PR、代码评审、CI/CD 集成、合并 PR
 
 清理未跟踪文件：git clean -fd
 
-Git 底层命令：git cat-file（查看对象内容）、git ls-tree（查看树对象）
+5、Git 底层命令：git cat-file（查看对象内容）、git ls-tree（查看树对象）
 
-实操任务
+<kbd>实操任务</kbd>
 
-练习 git reflog：删除一个有提交的分支，用 reflog 找到最后一次提交的哈希，恢复分支
+1、练习 git reflog：删除一个有提交的分支，用 reflog 找到最后一次提交的哈希，恢复分支
 
-用 git rebase -i 合并多个提交为一个（squash），修改提交信息
+2、用 git rebase -i 合并多个提交为一个（squash），修改提交信息
 
-练习 git revert：回滚已推送到远程的错误提交，理解 revert 与 reset 的差异
+3、练习 git revert：回滚已推送到远程的错误提交，理解 revert 与 reset 的差异
 
-用 git clean -fd 清理本地未跟踪的临时文件，验证清理效果
+4、用 git clean -fd 清理本地未跟踪的临时文件，验证清理效果
 
-## 阶段 8：Git 工具链与集成（2-3 天）
+## 阶段 8：Git 工具链与集成
 
-学习目标
+<kbd>学习目标</kbd>
 
-掌握 Git 可视化工具和 IDE 集成，提升日常开发效率
+1、掌握 Git 可视化工具和 IDE 集成，提升日常开发效率
 
-理解 Git 与 CI/CD 的基础集成逻辑
+2、理解 Git 与 CI/CD 的基础集成逻辑
 
-核心知识点
+<kbd>核心知识点</kbd>
 
-可视化工具：Git GUI、SourceTree、VS Code Git 插件
+1、可视化工具：Git GUI、SourceTree、VS Code Git 插件
 
-IDE 集成：IntelliJ IDEA/Eclipse 的 Git 插件使用（提交、合并、解决冲突）
+2、IDE 集成：IntelliJ IDEA/Eclipse 的 Git 插件使用（提交、合并、解决冲突）
 
-Git 与 CI/CD：GitHub Actions/GitLab CI 触发条件（分支推送、PR 创建）
+3、Git 与 CI/CD：GitHub Actions/GitLab CI 触发条件（分支推送、PR 创建）
 
-Git 钩子：pre-commit、commit-msg、pre-push（自定义钩子脚本）
+4、Git 钩子：pre-commit、commit-msg、pre-push（自定义钩子脚本）
 
-实操任务
+<kbd>实操任务</kbd>
 
-用 VS Code 的 Git 插件完成分支切换、提交、解决冲突等操作
+1、用 VS Code 的 Git 插件完成分支切换、提交、解决冲突等操作
 
-编写 pre-commit 钩子：禁止提交包含 debugger 的代码
+2、编写 pre-commit 钩子：禁止提交包含 debugger 的代码
 
-在 GitHub 上配置简单的 GitHub Actions：推送代码后自动执行 lint 检查
+3、在 GitHub 上配置简单的 GitHub Actions：推送代码后自动执行 lint 检查
 
-阶段 9：Git 面试 / 实战高频问题（1-2 天）
+# 阶段 9：Git 面试 / 实战高频问题
 
-学习目标
+<kbd>学习目标</kbd>
 
-梳理 Git 核心考点，解决实战中高频问题
+1、梳理 Git 核心考点，解决实战中高频问题
 
-核心知识点
+<kbd>核心知识点</kbd>
 
 高频面试题：
 
-Git reset 三种模式的差异
+1、Git reset 三种模式的差异
 
-merge vs rebase 的区别与适用场景
+2、merge vs rebase 的区别与适用场景
 
-如何恢复误删的提交 / 分支
+3、如何恢复误删的提交 / 分支
 
-合并冲突的解决思路
+4、合并冲突的解决思路
 
-实战踩坑：
+<kbd>实战踩坑</kbd>
 
-强制推送导致的代码丢失
+1、强制推送导致的代码丢失
 
-变基已推送分支的风险
+2、变基已推送分支的风险
 
-大型仓库的 Git 优化（浅克隆、gc）
+3、大型仓库的 Git 优化（浅克隆、gc）
 
-实操任务
+<kbd>实操任务</kbd>
 
-整理自己的 Git 操作笔记，总结高频问题的解决方案
+1、整理自己的 Git 操作笔记，总结高频问题的解决方案
 
-模拟大型仓库操作：用 git clone --depth 1 浅克隆仓库，减少克隆时间
+2、模拟大型仓库操作：用 git clone --depth 1 浅克隆仓库，减少克隆时间
