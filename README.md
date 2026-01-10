@@ -171,7 +171,13 @@
 
 4、练习 git stash：在未提交的分支上暂存修改，切换分支后恢复（git stash pop）
 
-5、对比 git merge 和 git rebase：在 feature 分支上基于 master 变基，理解提交历史的变化
+> 1、创建分支 stash
+> 2、修改 stash 分支内容并提交
+> 3、用 git stash 来暂存未提交的修改
+> 4、切换 main，发现 main 没有被修改
+> 5、切回 feature，用 git stash pop 恢复暂存的修改
+> 6、完成修改的提交
+> 5、对比 git merge 和 git rebase：在 feature 分支上基于 master 变基，理解提交历史的变化
 
 6、为重要提交打标签（git tag v1.0），推送标签到远程（git push origin v1.0）
 
