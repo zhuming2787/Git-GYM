@@ -272,23 +272,40 @@
 1、按 Git Flow 规范模拟项目开发：
 
 > 1、git checkout -b develop main
+>
 > git push -u origin develop
+>
 > 初始化 Git Flow 核心分支 develop 分支
+>
 > 2、功能开发（feature 分支）
+>
 > 3、合并 feature 分支到 develop 分支
+>
 > 4、发布准备，创建 release 分支做分布准备
+>
 > 5、热修复(hotfix)分支，修复生产环境 bug
+>
 > 6、验证 Git Flow 流程
+>
+> 总结：Git Flow 核心流程：develop 分支做日常开发 → feature 分支开发功能 → release 分支准备发布 → main 分支存放生产代码 → hotfix 分支紧急修复生产 bug；
 
-2、创建 develop 分支，基于 develop 创建 feature/login 分支
+2、编写符合 Conventional Commits 的提交信息（如 feat(login): 新增手机号登录功能）
 
-3、完成开发后合并到 develop，基于 develop 创建 release/1.0 分支
+> 1、语法：<类型>[可选作用域]: <简短描述>
+> [可选的详细正文].
+> [可选的脚注(如关闭 Issue、标记破坏性变更)]
 
-4、测试修复 bug 后合并到 master 和 develop，打标签 v1.0
+|   类型   |     适用场景      |                 实例                  |
+| :------: | :---------------: | :-----------------------------------: |
+|   feat   |     新增功能      |    feat(login):新增手机号登录功能     |
+|   fix    |     修复 bug      |  fix(login): 修复验证码过期验证逻辑   |
+|   docs   |    仅修改文档     |  docs(readme): 更新登录功能使用说明   |
+|  style   |    仅格式修改     | style(login): 统一代码缩进为 4 个空格 |
+| refactor |     重构代码      | refactor(login):优化登录接口参数命名  |
+|   test   | 添加/修改测试代码 |  test(login): 补充手机号登录单元测试  |
+|  chore   |  构建/工具类变更  |   chore(deps): 升级 axios 到 1.6.0    |
 
-5、编写符合 Conventional Commits 的提交信息（如 feat(login): 新增手机号登录功能）
-
-6、在 GitHub 上创建 PR，邀请同事评审，修改评审意见后合并 PR
+3、在 GitHub 上创建 PR，邀请同事评审，修改评审意见后合并 PR
 
 ## 阶段 7：Git 高级技巧与问题排查
 
