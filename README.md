@@ -78,31 +78,29 @@
 
 <kbd>核心知识点</kbd>
 
-历史查看：**_git log_**（基础日志、精简日志--oneline、图形化--graph、指定作者 / 时间范围）
+1、**历史查看**：**_git log_**（基础日志、精简日志--oneline、图形化--graph、指定作者 / 时间范围）
 
-版本回退：**_git reset_**（软重置--soft、混合重置--mixed、硬重置--hard）
+2、**版本回退**：**_git reset_**（软重置--soft、混合重置--mixed、硬重置--hard）
 
-撤销修改：**_git checkout_** -- 文件（撤销工作区修改）、git restore（Git 2.23 + 替代 checkout 的新命令）
+3、**撤销修改**：**_git checkout_** -- 文件（撤销工作区修改）、git restore（Git 2.23 + 替代 checkout 的新命令）
 
-暂存区撤销：**_git reset HEAD_** 文件、git restore --staged 文件
+4、**暂存区撤销**：**_git reset HEAD_** 文件、git restore --staged 文件
 
-版本对比：git diff（工作区 vs 暂存区、暂存区 vs 版本库、两个版本之间）
+5、**版本对比**：**_git diff_**（工作区 vs 暂存区、暂存区 vs 版本库、两个版本之间）
 
-提交对象：哈希值的生成规则、commit/tree/blob 对象的关系
+6、**提交对象**：哈希值的生成规则、commit/tree/blob 对象的关系
 
-实操任务
+<kbd>实操任务</kbd>
 
-多次提交不同内容，用 git log --oneline --graph --all 查看提交历史
+1、多次提交不同内容，用 **git log --oneline --graph --all** 查看提交历史
 
-练习 git reset 的三种模式：
+2、练习 **_git reset_** 的三种模式：
 
-git reset --soft 上一个提交哈希（保留工作区和暂存区）
+> **_git reset --soft_** 上一个提交哈希（保留工作区和暂存区，只改变当前的哈希，比如当你提交了某次 git commit，但是不太满意这个提交，就回滚到上次，然后重新提交 git commit）
+> **_git reset --mixed_** 上一个提交哈希（保留工作区，清空暂存区）
+> **_git reset --hard_** 上一个提交哈希（清空工作区和暂存区，谨慎使用）
 
-git reset --mixed 上一个提交哈希（保留工作区，清空暂存区）
-
-git reset --hard 上一个提交哈希（清空工作区和暂存区，谨慎使用）
-
-修改文件后，分别用 git checkout -- 文件和 git restore 文件撤销工作区修改
+修改文件后，分别用 **git checkout** -- 文件和 **git restore** 文件撤销工作区修改
 
 用 git diff HEAD -- 文件对比工作区与最新版本的差异，理解 diff 的输出格式
 
