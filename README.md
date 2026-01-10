@@ -84,7 +84,7 @@
 
 撤销修改：**_git checkout_** -- 文件（撤销工作区修改）、git restore（Git 2.23 + 替代 checkout 的新命令）
 
-暂存区撤销：git reset HEAD 文件、git restore --staged 文件
+暂存区撤销：**_git reset HEAD_** 文件、git restore --staged 文件
 
 版本对比：git diff（工作区 vs 暂存区、暂存区 vs 版本库、两个版本之间）
 
