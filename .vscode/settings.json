@@ -1,0 +1,14 @@
+{
+  // 保存时自动修复 ESLint 错误
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  // 默认格式化工具设为 Prettier
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  // 保存时自动格式化
+  "editor.formatOnSave": true,
+  // 对 Vue/TS/JS 文件启用 ESLint 校验
+  "eslint.validate": ["vue", "typescript", "javascript"],
+  // 禁用 Vetur（避免与 ESLint/Prettier 冲突）
+  "vetur.enable": false
+}
